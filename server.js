@@ -14,6 +14,9 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(__dirname));
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+app.get("/", function (req, res) {
+    res.sendFile(path.join(__dirname, "hungerlink-index.html"));
+});
 
 // multer is used to handle file uploads in Node.js applications. It allows you to easily manage file uploads from clients, including specifying storage locations and file naming conventions.
 let storage = multer.diskStorage({
