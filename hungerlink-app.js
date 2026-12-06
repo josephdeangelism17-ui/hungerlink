@@ -460,6 +460,127 @@ if (candidateList) {
         }
     });
 }
+// Task state and functions
+let selectedTaskId = "101";
+let tasks = [
+    { id: "101", name: "Food Sorting", skill: "Food Prep", capacity: 2, assigned: ["2"] },
+    { id: "102", name: "Volunteer Recruiting", skill: "Communication", capacity: 1, assigned: [] },
+    { id: "103", name: "Data Entry", skill: "Data Entry", capacity: 1, assigned: [] }
+];
 
+function findTask(taskId) {
+    return tasks.find(function(task) { return task.id === taskId; });
+}
+
+function displayTasks() {
+    let taskList = document.getElementById("task-list");
+    if (!taskList) return;
+    taskList.innerHTML = "";
+    tasks.forEach(function(task) {
+        let column = document.createElement("div");
+        column.className = "col";
+        let button = document.createElement("button");
+        button.type = "button";
+        button.className = "card card-body text-start w-100";
+        if (task.id === selectedTaskId) {
+            button.classList.add("text-bg-success");
+        }
+        let heading = document.createElement("h3");
+        heading.className = "h6";
+        heading.textContent = task.name;
+        let description = document.createElement("small");
+        let openPlaces = task.capacity - task.assigned.length;
+        description.textContent = task.skill + " · " + openPlaces + " of " + task.capacity + " places open";
+        button.appendChild(heading);
+        button.appendChild(description);
+        button.addEventListener("click", function() {
+            selectedTaskId = task.id;
+            displayTasks();
+            displayAssignedTasks();
+            displayCandidates();
+        });
+        column.appendChild(button);
+        taskList.appendChild(column);
+    });
+}
+
+function displayAssignedTasks() {
+    let assignedList = document.getElementById("assigned-list");
+    if (!assignedList) return;
+    assignedList.innerHTML = "";
+    let task = findTask(selectedTaskId);
+    if (!task) return;
+    task.assigned.forEach(function(volunteerId) {
+        let volunteer = volunteers.find(v => v._id === volunteerId || v.id === volunteerId);
+        if (!volunteer) return;
+        let item = document.createElement("li");
+        item.className = "list-group-item d-flex justify-content-between align-items-center";
+        let name = document.createElement("span");
+        name.textContent = volunteer.name;
+        let button = document.createElement("button");
+        button.className = "btn btn-sm btn-outline-danger";
+        button.textContent = "Unassign";
+        button.addEventListener("click", function() {
+            task.assigned = task.assigned.filter(id => id !== volunteerId);
+            displayTasks();
+            displayAssignedTasks();
+            displayCandidates();
+            showMessage("Volunteer unassigned!");
+        });
+        item.appendChild(name);
+        item.appendChild(button);
+        assignedList.appendChild(item);
+    });
+}
+
+function displayCandidates() {
+    let candidateList = document.getElementById("candidate-list");
+    if (!candidateList) return;
+    candidateList.innerHTML = "";
+    let task = findTask(selectedTaskId);
+    if (!task) return;
+    let candidates = [];
+    volunteers.forEach(function(volunteer) {
+        if (task.assigned.includes(volunteer._id) || task.assigned.includes(volunteer.id)) return;
+        let matchingSkill = volunteer.skills.find(skill => skill.name === task.skill);
+        if (matchingSkill) {
+            candidates.push({ volunteer: volunteer, skill: matchingSkill });
+        }
+    });
+    candidates.forEach(function(candidate) {
+        let item = document.createElement("li");
+        item.className = "list-group-item d-flex justify-content-between align-items-center";
+        let info = document.createElement("div");
+        let name = document.createElement("strong");
+        name.textContent = candidate.volunteer.name;
+        let skillInfo = document.createElement("small");
+        skillInfo.className = "text-secondary d-block";
+        skillInfo.textContent = candidate.skill.name + " · " + candidate.skill.level;
+        info.appendChild(name);
+        info.appendChild(skillInfo);
+        let button = document.createElement("button");
+        button.className = "btn btn-success btn-sm";
+        button.textContent = "Assign";
+        button.addEventListener("click", function() {
+            let vId = candidate.volunteer._id || candidate.volunteer.id;
+            if (!task.assigned.includes(vId)) {
+                task.assigned.push(vId);
+                displayTasks();
+                displayAssignedTasks();
+                displayCandidates();
+                showMessage("Volunteer assigned!");
+            }
+        });
+        item.appendChild(info);
+        item.appendChild(button);
+        candidateList.appendChild(item);
+    });
+    if (candidates.length === 0) {
+        let item = document.createElement("li");
+        item.className = "list-group-item text-secondary";
+        item.textContent = "No matching candidates found.";
+        candidateList.appendChild(item);
+    }
+}
 // Run loadVolunteers when the script loads
 loadVolunteers();
