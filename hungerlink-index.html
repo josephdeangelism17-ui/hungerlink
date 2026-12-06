@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>HungerLink Volunteer Hub</title>
+
+        <!--Bootstraps styles-->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"> 
+    </head>
+
+    <body class="bg-body-tertiary">
+        <!--
+            NOTES
+            Fixed text (headings, labels, buttons, level descriptions) stays as is.
+            Anything marked "SAMPLE DATA" can be a placeholder content. Depending on what we want the API doing
+            Some of the sameple dates must be replaced with data from the API, and removed before the site goes live.
+            Search for "SAMPLE DATA" to find every spot (12 in total).
+        -->
+
+        <!-- Top bar -->
+        <nav class="navbar bg-white border-bottom px-3">
+            <span class="navbar-brand fw-semibold text-success fs-3">HungerLink <small class="fs-6 text-secondary fw-normal">Volunteer hub</small> <small class="fs-6 text-dark">Sandy Hill Community</small></span>
+            <!-- TODO: fill in with the logged-in user and role -->
+            <!-- SAMPLE DATA: you can replace the badge and name below with the logged-in user and role. -->
+            <div class="d-flex align-items-center">
+    <span class="badge rounded-pill text-bg-success-subtle me-3" id="role-badge">Volunteer</span>
+    <select class="form-select form-select-sm" id="user-switcher" aria-label="Switch user">
+    </select>
+</div>
+        </nav>
+
+        <div class="container-fluid">
+            <div class="row">
+
+                <!-- Sidebar: Bootstrap pills switch the four views with no custom JS -->
+                <aside class="col-md-2 bg-white border-end py-4 min-vh-100">
+                    <div class="nav flex-column nav-pills" id="nav" role="tablist" aria-orientation="vertical">
+                        <small class="text-secondary text-uppercase px-2 mb-1">Volunteer</small>
+                        <button class="nav-link active text-start" data-bs-toggle="pill" data-bs-target="#view-my-info" role="tab">My Info</button>
+                        <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#view-add-info" role="tab">Add Info</button>
+                        <small class="text-secondary text-uppercase px-2 mt-3 mb-1">Manager</small>
+                        <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#view-volunteers" role="tab">My Volunteers</button>
+                        <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#view-tasks" role="tab">Task Matching</button>
+                    </div>
+
+                    <div class="bg-success-subtle rounded p-3 mt-5"><strong>Small acts.<br>Real impact.</strong><p class="small text-secondary mb-0 mt-1">Thank you for showing up.</p></div>
+                </aside>
+
+                <main class="col-md-10 p-4 tab-content">
+
+                    <!------------------ VIEW 1: MY INFO (volunteer) --------------------->
+                    <section class="tab-pane fade show active" id="view-my-info" role="tabpanel">
+                        <p class="small text-secondary mb-0">Your volunteer profile</p>
+                        <h1 class="h2">My info</h1>
+                        <p class="text-secondary">Your experience makes a difference. Keep it all in one place.</p>
+
+                        <div class="d-flex justify-content-between align-items-center mt-4 mb-2">
+                            <h2 class="h5 mb-0">My skills</h2>
+                            <button class="btn btn-outline-success btn-sm" data-bs-toggle="pill" data-bs-target="#view-add-info">+ Add skill</button>
+                        </div>
+
+                        <input type="search" class="form-control mb-3" id="skill-search" placeholder="Search your skills" aria-label="Search your skills">
+
+                        <!-- SAMPLE DATA: you can delete every card inside #skill-list and render one card per skill from the API. -->
+                        <div class="row row-cols-1 row-cols-md-2 g-3" id="skill-list">
+                            <div class="col"><div class="card"><div class="card-body d-flex justify-content-between"><div><h3 class="h6">Food Prep</h3><div class="small text-secondary">Advanced level</div><div class="small text-secondary">Added 2026-11-10</div></div><span class="badge text-bg-warning align-self-start">Verification pending</span></div></div></div>
+                            <div class="col"><div class="card"><div class="card-body d-flex justify-content-between"><div><h3 class="h6">Graphic Design</h3><div class="small text-secondary">Intermediate level</div><div class="small text-secondary">Added 2026-10-20</div></div><span class="badge text-bg-success align-self-start">Verified</span></div></div></div>
+                            <div class="col"><div class="card"><div class="card-body d-flex justify-content-between"><div><h3 class="h6">Volunteer Recruiting</h3><div class="small text-secondary">Intermediate level</div><div class="small text-secondary">Added 2026-11-02</div></div><span class="badge text-bg-secondary align-self-start">Self-reported</span></div></div></div>
+                            <div class="col"><div class="card"><div class="card-body d-flex justify-content-between"><div><h3 class="h6">Data Entry</h3><div class="small text-secondary">Beginner level</div><div class="small text-secondary">Added 2026-11-05</div></div><span class="badge text-bg-secondary align-self-start">Self-reported</span></div></div></div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mt-4 mb-2"><h2 class="h5 mb-0">My training</h2><button class="btn btn-outline-success btn-sm" data-bs-toggle="pill" data-bs-target="#view-add-info">+ Add training</button></div>
+
+                        <!-- SAMPLE DATA:you could delete every <li> inside #training-list and render from the API. -->
+                        <ul class="list-group" id="training-list">
+                            <li class="list-group-item d-flex justify-content-between">Volunteer Orientation <span class="badge text-bg-success">Complete</span><span class="text-secondary">2026-11-30</span></li>
+                            <li class="list-group-item d-flex justify-content-between">Food Safety Essentials <span class="badge text-bg-warning">In progress</span><span class="text-secondary"></span></li>
+                        </ul>
+
+                        <div class="d-flex justify-content-between align-items-center mt-4 mb-2"><h2 class="h5 mb-0">My certificates</h2><button class="btn btn-outline-success btn-sm" data-bs-toggle="pill" data-bs-target="#view-add-info">+ Add certificate</button></div>
+                        <!-- SAMPLE DATA: you can delete every card inside #certificate-list and render from the API. -->
+                        <div class="row row-cols-1 row-cols-md-3 g-3" id="certificate-list">
+                            <div class="col"><div class="card card-body"><h3 class="h6 mb-0">Food Safety</h3><small class="text-secondary">PDF · Added Nov 10</small></div></div>
+                            <div class="col"><div class="card card-body"><h3 class="h6 mb-0">First Aid</h3><small class="text-secondary">PDF · Added Nov 08</small></div></div>
+                            <div class="col"><div class="card card-body"><h3 class="h6 mb-0">Volunteer Orientation</h3><small class="text-secondary">Link · Added Nov 12</small></div></div>
+                        </div>
+
+                        <!-- SAMPLE DATA: the task name and location below are fake. Fill from the volunteer's assigned task. Show a "No active assignment" message when there is none. -->
+                        <div class="alert alert-success d-flex justify-content-between align-items-center mt-4" id="current-assignment">
+                            <div><small class="text-uppercase">My current assignment</small><h3 class="h5 mb-0">Volunteer Training</h3><small>Sandy Hill Community · Onboarding</small></div>
+                            <button class="btn btn-outline-success" id="end-assignment">End assignment</button>
+                        </div>
+                    </section>
+
+                    <!---------------------- VIEW 2: ADD INFO (volunteer) ------------------------>
+                    <section class="tab-pane fade" id="view-add-info" role="tabpanel">
+                        <p class="small text-secondary mb-0">Your volunteer profile</p>
+                        <h1 class="h2">Add info</h1>
+                        <p class="text-secondary">Build your volunteer profile, one new skill at a time.</p>
+
+                        <div class="row g-4">
+                            <div class="col-lg-8">
+                                <form class="card card-body mb-3 needs-validation" id="form-skill" novalidate>
+                                    <h2 class="h5">Add skill</h2>
+                                    <div class="row g-3">
+                                    <div class="col-md-6"><label class="form-label" for="skill-name">Name</label><input class="form-control" id="skill-name" name="name" placeholder="Enter skill" maxlength="60" required><div class="invalid-feedback">Enter a skill name.</div></div>
+                                    <div class="col-md-6"><label class="form-label" for="skill-level">Skill level</label>
+                                        <select class="form-select" id="skill-level" name="level" required><option value="">Choose skill level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select><div class="invalid-feedback">Choose a skill level.</div></div>
+                                    </div>
+                                    <fieldset class="mt-3"><legend class="form-label fs-6">Skill verification</legend>
+                                        <div class="form-check"><input class="form-check-input" type="radio" name="verification" id="ver-self" value="self" checked><label class="form-check-label" for="ver-self">Self-reported</label></div>
+                                        <div class="form-check"><input class="form-check-input" type="radio" name="verification" id="ver-sup" value="pending"><label class="form-check-label" for="ver-sup">Supervisor verified</label></div>
+                                        <div class="form-text">A verification request will be sent to your manager.</div>
+                                    </fieldset>
+                                    <div class="text-end"><button class="btn btn-success" type="submit">Add skill</button></div>
+                                </form>
+
+                                <form class="card card-body mb-3 needs-validation" id="form-training" novalidate>
+                                    <h2 class="h5">Add training</h2>
+                                    <div class="row g-3">
+                                        <div class="col-md-6"><label class="form-label" for="training-name">Name</label><input class="form-control" id="training-name" name="name" placeholder="Enter training" maxlength="80" required><div class="invalid-feedback">Enter a training name.</div></div>
+                                        <div class="col-md-6"><label class="form-label" for="training-date">Date completed</label><input class="form-control" type="date" id="training-date" name="date"></div>
+                                    </div>
+                                    <div class="form-check mt-3"><input class="form-check-input" type="checkbox" id="training-not-complete" name="notComplete"><label class="form-check-label" for="training-not-complete">Not complete yet</label></div>
+                                    <div class="text-end"><button class="btn btn-success" type="submit">Add training</button></div>
+                                </form>
+
+                                <form class="card card-body needs-validation" id="form-certificate" novalidate>
+                                    <h2 class="h5">Add certificate</h2>
+                                    <label class="form-label" for="cert-name">Certificate name</label><input class="form-control mb-3" id="cert-name" name="name" maxlength="80" required><div class="invalid-feedback">Enter a certificate name.</div>
+                                    <div class="row g-3">
+                                        <div class="col-md-6"><div class="form-check"><input class="form-check-input" type="radio" name="kind" id="cert-file" value="PDF" checked><label class="form-check-label" for="cert-file">Upload certificate</label></div><input class="form-control" type="file" name="file" accept=".pdf,.png,.jpg,.jpeg" aria-label="Certificate file"></div>
+                                        <div class="col-md-6"><div class="form-check"><input class="form-check-input" type="radio" name="kind" id="cert-link" value="Link"><label class="form-check-label" for="cert-link">Certificate link</label></div><input class="form-control" type="url" name="url" placeholder="Paste URL" aria-label="Certificate link"></div>
+                                    </div>
+                                    <div class="text-end mt-3"><button class="btn btn-success" type="submit">Add certificate</button></div>
+                                </form>
+                            </div>
+
+                            <aside class="col-lg-4">
+                                <div class="card card-body bg-success-subtle mb-3"><h2 class="h5">A little guidance</h2><p class="small text-secondary">Choose the level that best reflects your experience today.</p>
+                                    <dl class="small mb-0"><dt>Beginner</dt><dd>Starting out, knows the basics, requires supervision</dd><dt>Intermediate</dt><dd>Knows core fundamentals, requires supervision on unfamiliar tasks</dd><dt>Advanced</dt><dd>Strong practical applications, works independently on tasks</dd><dt>Expert</dt><dd class="mb-0">Full mastery, works independently on complex tasks, can teach others</dd></dl></div>
+                                <div class="card card-body mb-3"><h2 class="h6">Why get verified?</h2><p class="small text-secondary mb-0">Verified skills help your manager match you with the right opportunities. You can request verification anytime.</p></div>
+                                <p class="small text-secondary">New information will appear in My Info.</p>
+                            </aside>
+
+                        </div>
+                    </section>
+
+                    <!--------------------------- VIEW 3: MY VOLUNTEERS (manager) ------------------------>
+                    <section class="tab-pane fade" id="view-volunteers" role="tabpanel">
+                        <p class="small text-secondary mb-0">Team management</p>
+                        <h1 class="h2">My volunteers</h1>
+                        <p class="text-secondary">Get to know your team and recognize what they do best.</p>
+                       
+                        <div class="row g-4">
+                            <div class="col-lg-4">
+                                <div class="card">
+                                    <div class="card-body"><h2 class="h5">Your team <span class="badge text-bg-success-subtle">3 volunteers</span></h2><input type="search" class="form-control" id="volunteer-search" placeholder="Search volunteers" aria-label="Search volunteers"></div>
+                                    <!-- SAMPLE DATA: can delete the 3 buttons inside #volunteer-list and render one per team member. Also update the "3 volunteers" badge above it. -->
+                                    <div class="list-group list-group-flush" id="volunteer-list">
+                                        <button class="list-group-item list-group-item-action active"><strong>Alex Morgan</strong><br><small>4 skills · Joined Oct 12</small></button>
+                                        <button class="list-group-item list-group-item-action"><strong>Sam Rivera</strong><br><small>6 skills · Joined Sep 24</small></button>
+                                        <button class="list-group-item list-group-item-action"><strong>Jamie Chen</strong><br><small>3 skills · Joined Nov 02</small></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-8">
+                                <!-- SAMPLE DATA: the name, join date and the three counts below are samples. they can be filled from the selected volunteer. -->
+                                <div class="card card-body" id="volunteer-details">
+                                    <small class="text-secondary">Volunteer details</small><h2 class="h4">Alex Morgan</h2><small class="text-secondary">Joined 2026-10-12</small>
+                                    <div class="row text-center bg-body-tertiary rounded my-3 py-3"><div class="col"><div class="fs-3">4</div>Skills logged</div><div class="col"><div class="fs-3">2</div>Training records</div><div class="col"><div class="fs-3">3</div>Certificates</div></div>
+                                    
+                                    <h3 class="h6">Verification requests</h3><p class="small text-secondary">Review the experience your volunteers share.</p>
+                                    <table class="table align-middle" id="verification-table">
+                                        <thead><tr><th>Skill</th><th>Level</th><th>Added</th><th>Status</th><th></th></tr></thead>
+                                        <!-- SAMPLE DATA:can delete both <tr> rows and render one row per skill. Show Approve/Deny buttons only when the status is pending. -->
+                                        
+                                        <tbody>
+                                            <tr><td>Food Prep</td><td>Advanced</td><td>2026-11-10</td><td><span class="badge text-bg-warning">Pending</span></td><td><button class="btn btn-sm btn-success">Approve</button> <button class="btn btn-sm btn-outline-danger">Deny</button></td></tr>
+                                            <tr><td>Graphic Design</td><td>Intermediate</td><td>2026-10-20</td><td><span class="badge text-bg-danger">Denied</span></td><td class="small text-secondary">Needs supporting evidence</td></tr>
+                                        </tbody>
+
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!----------------------- VIEW 4: TASK MATCHING (manager) ------------------------------>
+                    <section class="tab-pane fade" id="view-tasks" role="tabpanel">
+                        <p class="small text-secondary mb-0">Team management</p>
+                        <h1 class="h2">Task matching</h1>
+                        <p class="text-secondary">Connect the right people with the work that matters.</p>
+                        <div class="d-flex justify-content-between"><h2 class="h5">Unmatched tasks</h2><small class="text-secondary">3 tasks need a helping hand</small></div>
+                        <!-- SAMPLE DATA: can delete the 3 task cards inside #task-list and render from the API. The highlighted card (text-bg-success) is the selected task. -->
+                        
+                        <div class="row row-cols-1 row-cols-md-3 g-3 mb-4" id="task-list">
+                            <div class="col"><button class="card card-body text-start text-bg-success w-100"><h3 class="h6">Food Sorting</h3><small>Food Prep · 2 of 2 places open</small></button></div>
+                            <div class="col"><button class="card card-body text-start w-100"><h3 class="h6">Volunteer Recruiting</h3><small class="text-secondary">Communication · 1 of 1 places open</small></button></div>
+                            <div class="col"><button class="card card-body text-start w-100"><h3 class="h6">Data Entry</h3><small class="text-secondary">Data Entry · 1 of 1 places open</small></button></div>
+                        </div>
+                        
+                        <div class="row g-4">
+                            <div class="col-lg-4">
+                                <!-- SAMPLE DATA: the title, description, skill, places and location below are sample. Fill from selected task. -->
+                                <div class="card card-body" id="task-details">
+                                    <small class="text-secondary">Selected task</small><h2 class="h4">Food Sorting</h2><p class="small text-secondary">Help prepare food donations for our community pantry.</p>
+                                    <small class="text-secondary">Skill needed</small><div><span class="badge text-bg-success-subtle">Food Prep</span></div>
+                                    <small class="text-secondary mt-2">Volunteers needed</small><strong>2 open places</strong>
+                                    <small class="text-secondary mt-2">Location</small><strong>Riverside Community Pantry</strong>
+                                    <h3 class="h6 mt-3">Assigned</h3>
+                                    <!-- SAMPLE DATA: you can delete the Sam Rivera row and render one row per assigned volunteer, each with an Unassign button. -->
+                                    <ul class="list-group" id="assigned-list">
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">Sam Rivera <button class="btn btn-sm btn-outline-danger">Unassign</button></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-lg-8">
+                                <div class="card">
+                                    <div class="card-body"><h2 class="h5">Volunteer list <span class="badge text-bg-success-subtle">3 candidates</span></h2><p class="small text-secondary mb-0">Ranked by skill level, then verification. Review before assigning.</p></div>
+                                    <!-- SAMPLE DATA: can delete all 3 <li> rows. Render candidates ranked by score, including the "Why:" line. Also update the "3 candidates" badge above. -->
+                                    <ul class="list-group list-group-flush" id="candidate-list">
+                                        <li class="list-group-item d-flex justify-content-between align-items-center"><div><strong>Alex Morgan</strong><br><small class="text-secondary">Food Prep · Advanced</small><br><small class="text-secondary">Why: advanced level (+6), verification pending (+1)</small></div><span class="badge text-bg-warning">Pending</span><button class="btn btn-success">Assign</button></li>
+                                        <li class="list-group-item d-flex justify-content-between align-items-center"><div><strong>Sam Rivera</strong><br><small class="text-secondary">Food Prep · Intermediate</small><br><small class="text-secondary">Why: intermediate level (+4), verified (+2)</small></div><span class="badge text-bg-success">Verified</span><button class="btn btn-success">Assign</button></li>
+                                        <li class="list-group-item d-flex justify-content-between align-items-center"><div><strong>Jamie Chen</strong><br><small class="text-secondary">Food Prep · Beginner</small><br><small class="text-secondary">Why: beginner level (+2), self-reported (+0)</small></div><span class="badge text-bg-secondary">Self-reported</span><button class="btn btn-success">Assign</button></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </section>
+
+                </main>
+            </div>
+        </div>
+
+        <!-- Confirmation message shown after saving or assigning (heuristic -> display system status) -->
+        <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+            <div id="toast" class="toast text-bg-dark" role="status" aria-live="polite"><div class="toast-body" id="toast-text"></div></div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="hungerlink-app.js"></script>
+    </body>
+</html>
