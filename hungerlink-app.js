@@ -81,6 +81,9 @@ async function loadVolunteers() {
 
         displayVolunteers();
         updateProfileSwitcher();
+        displayTasks();
+        displayAssignedTasks();
+        displayCandidates();
 
     } catch (error) {
         console.log(error);
