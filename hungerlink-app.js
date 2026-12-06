@@ -1,5 +1,5 @@
 // This is the address where the backend API is running.
-let apiURL = "http://localhost:3000/api";
+let apiURL = "/api";
 
 // Stores the ID of the volunteer currently selected.
 let currentVolunteerId = "";
