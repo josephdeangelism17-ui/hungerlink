@@ -27,8 +27,7 @@ let storage = multer.diskStorage({
 let upload = multer({ storage: storage });
 
 // mongodb connection 
-mongoose.connect("mongodb://localhost:27017/hungerlink-final", {
-    useNewUrlParser: true,
+mongoose.connect(process.env.MONGO_URI || "mongodb://localhost:27017/hungerlink-final", {    useNewUrlParser: true,
     useUnifiedTopology: true
 }).then(function () {
     console.log("Connected to MongoDB successfully!");
