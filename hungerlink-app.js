@@ -459,7 +459,15 @@ if (candidateList) {
 
             if (!replacementVolunteer) return;
 
-            await replaceVolunteer(selectedTaskId, replacementVolunteer._id);
+            let vId = replacementVolunteer._id;
+            let task = findTask(selectedTaskId);
+            if (task && !task.assigned.includes(vId)) {
+                task.assigned.push(vId);
+                displayTasks();
+                displayAssignedTasks();
+                displayCandidates();
+                showMessage("Volunteer assigned successfully!");
+            }
         }
     });
 }
