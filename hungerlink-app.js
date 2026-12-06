@@ -463,13 +463,7 @@ if (candidateList) {
         }
     });
 }
-// Task state and functions
-let selectedTaskId = "101";
-let tasks = [
-    { id: "101", name: "Food Sorting", skill: "Food Prep", capacity: 2, assigned: ["2"] },
-    { id: "102", name: "Volunteer Recruiting", skill: "Communication", capacity: 1, assigned: [] },
-    { id: "103", name: "Data Entry", skill: "Data Entry", capacity: 1, assigned: [] }
-];
+
 
 function findTask(taskId) {
     return tasks.find(function(task) { return task.id === taskId; });
